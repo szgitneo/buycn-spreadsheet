@@ -8,7 +8,10 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const CSV = path.join(ROOT, 'data', 'clean-top-20261203.csv');
+const DATA_DIR = path.join(ROOT, 'data');
+// Pick the newest clean-top-YYYYMMDD.csv snapshot so weekly refresh only needs to drop in a new file.
+const snapshots = fs.readdirSync(DATA_DIR).filter(f => /^clean-top-\d{8}\.csv$/.test(f)).sort();
+const CSV = path.join(DATA_DIR, snapshots.length ? snapshots[snapshots.length - 1] : 'clean-top-20261203.csv');
 const OUT = path.join(ROOT, 'docs');
 const BASE = 'https://buycn.com';
 const UTM = 'utm_source=github_pages&utm_medium=spreadsheet&utm_campaign=buycn-spreadsheet';
@@ -106,6 +109,13 @@ function table(rows) {
 }
 
 const rows = readRows();
+
+// Regenerate Google Sheets feed from the same snapshot so IMPORTDATA auto-refreshes on every push.
+const sheetHeader = 'Product,Price (CNY),Sales,Source,Buy on BuyCN\n';
+const sheetsUtm = 'utm_source=google_sheets&utm_medium=spreadsheet&utm_campaign=buycn-spreadsheet';
+const sheetRows = rows.map(r => `"${String(r.title).replace(/"/g, '""')}",${r.price},${r.sales},${r.site},"${BASE}/?${sheetsUtm}"`).join('\n');
+fs.writeFileSync(path.join(ROOT, 'data', 'google-sheets-feed.csv'), sheetHeader + sheetRows + '\n', 'utf8');
+
 fs.mkdirSync(path.join(OUT, 'assets', 'js'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'category'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets', 'style.css'), css, 'utf8');

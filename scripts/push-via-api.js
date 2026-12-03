@@ -50,8 +50,11 @@ const TOKEN = cred.split('\n').find(l => l.startsWith('password=')).slice('passw
 
 // Files that constitute the published SEO shell. Everything under docs/ is live.
 function publishableFiles() {
-  const out = ['README.md', 'AUTOMATION.md', 'scripts/build-site.js', 'scripts/push-via-api.js',
+  const out = ['README.md', 'AUTOMATION.md',
     'data/google-sheets-feed.csv', 'data/title-en-overrides.json'];
+  fs.readdirSync(path.join(ROOT, 'scripts')).forEach(f => {
+    if (f.endsWith('.js')) out.push('scripts/' + f);
+  });
   fs.readdirSync(path.join(ROOT, 'data')).forEach(f => {
     if (/^(clean-top|product-meta)-\d{8}\.(csv|json)$/.test(f)) out.push('data/' + f);
   });

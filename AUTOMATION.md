@@ -36,13 +36,15 @@ grep -c "<img " docs/index.html          # 应 ≥ rows+8（主图+精选卡+缩
 test -f docs/sitemap.xml && test -f docs/robots.txt && echo "SEO surface OK"
 ```
 
-4. 提交并推送：
+4. 提交并推送（**必须走 API 脚本，禁止直接 git push**）：
 
 ```bash
 git add -A
 git commit -m "chore: weekly finds snapshot refresh $DATE"
-timeout 60 git push
+node scripts/push-via-api.js
 ```
+
+> 原因：本机代理对 `github.com:443` 的 CONNECT 返回 502，`git push` 会卡 20 秒后超时；`api.github.com` 正常。`scripts/push-via-api.js` 通过 GitHub REST Git Data API 逐 blob 比对上传、建 tree/commit 并快进 `main`，凭据取自本机 GCM（`git credential fill`），无需额外配置。脚本幂等：无变更时输出 `NO-OP` 并退出 0。
 
 5. 验证：Pages 站点 `https://szgitneo.github.io/buycn-spreadsheet/` 返回 200 且含新快照行数；Google Sheet（`data/google-sheets-feed.csv` 经 IMPORTDATA）自动刷新，无需手动操作。
 

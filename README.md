@@ -5,6 +5,8 @@
 
 Your spreadsheet for buying from China. Browse curated products, place them with BuyCN, and we purchase, QC-inspect, warehouse and ship them to you worldwide.
 
+**🌐 Browse the full searchable catalogue: [szgitneo.github.io/buycn-spreadsheet](https://szgitneo.github.io/buycn-spreadsheet/)** — 399 top finds, 8 category pages, live search & sort. Raw snapshot data: [`data/clean-top-20261203.csv`](data/clean-top-20261203.csv).
+
 ---
 
 ## How to buy (3 steps)
@@ -59,3 +61,4 @@ Full catalogue: [buycn.com](https://buycn.com/?utm_source=github&utm_medium=read
 ## Update log
 
 - 2026-12-03 — first public snapshot: 26,201 catalogue items indexed, weekly picks seeded.
+- 2026-12-03 — GitHub Pages catalogue live (399 finds / 8 categories / search + sort); clean data snapshot added (English titles, JD fake-sales & luxury items excluded).

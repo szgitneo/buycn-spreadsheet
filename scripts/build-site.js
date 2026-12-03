@@ -90,6 +90,7 @@ function layout(title, body, desc, prefix = '') {
 <header><div class="wrap"><div class="brand">buycn-spreadsheet <small>curated China finds · QC before shipping</small></div>
 <p>26,201+ products from Taobao, Weidian &amp; 1688 — with QC photos, 60-day free warehousing and worldwide consolidated shipping. Browse the list, then order through BuyCN.</p>
 <a class="btn" href="${buyLink()}">Sign up at BuyCN · welcome coupon pack →</a>
+<p style="margin-top:8px;font-size:13px">Want a copy of the list? <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vRBqLigEfFnD8el6FYsG1MYsS061frl4J6Stc2imNQQGcd9cYNF6iUpD08TnzrnEeCeMHPsEYmCqDoM/pubhtml" style="color:#fff;text-decoration:underline">Open the Google Sheet →</a></p>
 <div class="stats"><div><b>26,201+</b>catalogue items</div><div><b>${readRows().length}</b>top finds listed</div><div><b>60 days</b>free storage</div><div><b>Worldwide</b>DDP lines</div></div>
 </div></header><main class="wrap">${body}</main>
 <footer>Data snapshot 2026-12-03 · sources: Taobao / Weidian / 1688 · sales figures as recorded on source marketplaces.<br>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://szgitneo.github.io/buycn-spreadsheet/sitemap.xml

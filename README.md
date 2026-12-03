@@ -5,8 +5,8 @@
 
 Your spreadsheet for buying from China. Browse curated products, place them with BuyCN, and we purchase, QC-inspect, warehouse and ship them to you worldwide.
 
-**🌐 Browse the full searchable catalogue: [szgitneo.github.io/buycn-spreadsheet](https://szgitneo.github.io/buycn-spreadsheet/)** — 399 top finds, 8 category pages, live search & sort.
-**📊 Copyable Google Sheet: [BuyCN Spreadsheet (399 finds)](https://docs.google.com/spreadsheets/d/e/2PACX-1vRBqLigEfFnD8el6FYsG1MYsS061frl4J6Stc2imNQQGcd9cYNF6iUpD08TnzrnEeCeMHPsEYmCqDoM/pubhtml)** — File → Make a copy to save your own version. Raw snapshot data: [`data/clean-top-20261203.csv`](data/clean-top-20261203.csv).
+**🌐 Browse the full searchable catalogue (with product photos): [szgitneo.github.io/buycn-spreadsheet](https://szgitneo.github.io/buycn-spreadsheet/)** — 399 top finds, 8 category pages, live search & sort. This is the indexable, photo-rich landing page.
+**📊 Copyable Google Sheet: [BuyCN Spreadsheet (399 finds)](https://docs.google.com/spreadsheets/d/e/2PACX-1vRBqLigEfFnD8el6FYsG1MYsS061frl4J6Stc2imNQQGcd9cYNF6iUpD08TnzrnEeCeMHPsEYmCqDoM/pubhtml)** — File → Make a copy to save your own version. Text-only table (Google Sheets published pages cannot render large product photos); it is a conversion/copy entry, not the SEO landing page. Raw snapshot data: [`data/clean-top-20261203.csv`](data/clean-top-20261203.csv).
 
 ---
 
@@ -64,3 +64,4 @@ Full catalogue: [buycn.com](https://buycn.com/?utm_source=github&utm_medium=read
 - 2026-12-03 — first public snapshot: 26,201 catalogue items indexed, weekly picks seeded.
 - 2026-12-03 — GitHub Pages catalogue live (399 finds / 8 categories / search + sort); clean data snapshot added (English titles, JD fake-sales & luxury items excluded).
 - 2026-12-03 — Published Google Sheet live (399 finds, auto-refresh from this repo's CSV via IMPORTDATA; copyable).
+- 2026-12-03 — All 399 product titles now English (human-calibrated override for 45 CN-only rows); Pages catalogue upgraded with hero + weekly photo picks + row thumbnails, canonical/OG/JSON-LD, robots.txt and sitemap.xml. Google Sheet kept text-only as a copy/conversion entry.

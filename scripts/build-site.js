@@ -122,6 +122,9 @@ tr:hover td{background:#fafcff}.t{font-weight:600;color:var(--ink);max-width:430
 h2.sec{font-size:19px;margin:30px 0 12px;color:var(--navy)}
 footer{margin:38px 0 20px;color:var(--mut);font-size:12px;text-align:center;line-height:1.9}
 .note{background:#fff8e8;border-left:4px solid var(--gold);padding:10px 14px;border-radius:4px;font-size:13px;margin:16px 0}
+.faq{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 16px;margin-bottom:10px}
+.faq details{border-bottom:1px solid #eef2f7;padding:10px 0}.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:14px}.faq p{margin:8px 0 2px;color:var(--mut);font-size:13px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero img{height:240px}.picks{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}}
 `;
 
@@ -137,20 +140,41 @@ document.querySelectorAll('th[data-sort]').forEach(th=>th.addEventListener('clic
  rows.forEach(r=>tb.appendChild(r));render()}));render();
 `;
 
-function jsonLd(rows, pageUrl, title) {
-  const obj = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: title,
-    numberOfItems: rows.length,
-    url: pageUrl,
+const FAQ = [
+  { q: 'What is this spreadsheet?', a: 'A curated list of 26,201+ products from Taobao, Weidian, 1688 and Xianyu, updated weekly with real platform sales figures and product photos.' },
+  { q: 'How do I order from the spreadsheet?', a: 'Sign up at BuyCN, pick any item in the list (or paste a Taobao / Weidian / 1688 / Xianyu link), and BuyCN purchases it, inspects it, stores it and ships it to you worldwide.' },
+  { q: 'Does BuyCN inspect items before shipping?', a: 'Yes. Every item gets free QC photos before dispatch; you can also request ruler photos.' },
+  { q: 'How long is free storage?', a: '60 days of free warehousing, so you can consolidate items from multiple sellers into one parcel.' },
+  { q: 'Can I order items that are not listed?', a: 'Yes. Paste any China shopping-site link at checkout and BuyCN will buy it for you.' },
+  { q: 'Is this an official BuyCN list?', a: 'Yes. Maintained by the BuyCN team from the live catalogue. Sales figures are recorded on the source marketplaces.' },
+];
+
+function jsonLd(rows, pageUrl, title, isHome, cat) {
+  const itemList = {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    name: title, numberOfItems: rows.length, url: pageUrl,
     itemListElement: rows.slice(0, 20).map((r, i) => ({
       '@type': 'ListItem', position: i + 1, name: r.title,
       image: r.image || undefined,
       description: `${r.title} — ${money(r.price)}, ${sales(r.sales)} sold on ${r.site}. Buy via BuyCN with QC photos and worldwide shipping.`
     }))
   };
-  return '<script type="application/ld+json">' + JSON.stringify(obj).replace(/</g, '\\u003c') + '</script>';
+  const org = {
+    '@context': 'https://schema.org', '@type': 'Organization',
+    name: 'BuyCN', url: BASE, description: 'China shopping agent: purchase, QC, warehouse and worldwide consolidated shipping.'
+  };
+  const crumb = {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'BuyCN spreadsheet', item: PAGES },
+      ...(cat ? [{ '@type': 'ListItem', position: 2, name: cat.name, item: pageUrl }] : [])
+    ]
+  };
+  const blocks = [itemList, org, crumb];
+  if (isHome) blocks.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: FAQ.map(f => ({
+    '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a }
+  })) });
+  return blocks.map(b => '<script type="application/ld+json">' + JSON.stringify(b).replace(/</g, '\\u003c') + '</script>').join('\n');
 }
 
 function layout(title, body, desc, rows, path = '', cat = null) {
@@ -166,7 +190,7 @@ function layout(title, body, desc, rows, path = '', cat = null) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">${cover ? `<meta name="twitter:image" content="${esc(cover)}">` : ''}
 <link rel="stylesheet" href="${assetPrefix}assets/style.css">
-${jsonLd(rows, pageUrl, title)}</head><body>
+${jsonLd(rows, pageUrl, title, path === '', cat)}</head><body>
 <header><div class="wrap"><div class="brand">buycn-spreadsheet <small>curated China finds · QC before shipping</small></div>
 <p>26,201+ products from Taobao, Weidian, 1688 &amp; Xianyu — with QC photos, 60-day free warehousing and worldwide consolidated shipping. Browse the list, then order through BuyCN.</p>
 <a class="btn" href="${buyLink()}">Sign up at BuyCN · welcome coupon pack →</a>
@@ -226,7 +250,9 @@ const home = `${heroBlock(rows)}
 <div class="note">Every item is purchaseable through BuyCN — paste any Taobao / Weidian / 1688 / Xianyu link at checkout, or use the buttons below. New members get a welcome coupon pack.</div>
 <div class="bar"><input id="q" placeholder="Search English product names…"><select id="f"><option value="">All categories</option>${activeCats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select></div>
 ${table(rows, true)}
-<h2 class="sec">How it works</h2><ol><li>Find an item above or paste any China shopping link into BuyCN.</li><li>We buy it, inspect it with free QC photos, and store it up to 60 days.</li><li>Consolidate your parcels and choose a worldwide DDP shipping line.</li></ol>`;
+<h2 class="sec">How it works</h2><ol><li>Find an item above or paste any China shopping link into BuyCN.</li><li>We buy it, inspect it with free QC photos, and store it up to 60 days.</li><li>Consolidate your parcels and choose a worldwide DDP shipping line.</li></ol>
+<h2 class="sec">Frequently asked questions</h2>
+<div class="faq">${FAQ.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div>`;
 const homeTitle = 'BuyCN spreadsheet — 26,201+ curated Taobao / Weidian / 1688 finds';
 fs.writeFileSync(path.join(OUT, 'index.html'), layout(homeTitle, home, 'BuyCN spreadsheet: 26,201+ curated finds from Taobao, Weidian, 1688 and Xianyu with product photos, QC photos, 60-day free storage and worldwide shipping.', rows), 'utf8');
 

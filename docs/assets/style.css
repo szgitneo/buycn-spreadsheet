@@ -38,4 +38,7 @@ tr:hover td{background:#fafcff}.t{font-weight:600;color:var(--ink);max-width:430
 h2.sec{font-size:19px;margin:30px 0 12px;color:var(--navy)}
 footer{margin:38px 0 20px;color:var(--mut);font-size:12px;text-align:center;line-height:1.9}
 .note{background:#fff8e8;border-left:4px solid var(--gold);padding:10px 14px;border-radius:4px;font-size:13px;margin:16px 0}
+.faq{background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 16px;margin-bottom:10px}
+.faq details{border-bottom:1px solid #eef2f7;padding:10px 0}.faq details:last-child{border-bottom:0}
+.faq summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:14px}.faq p{margin:8px 0 2px;color:var(--mut);font-size:13px}
 @media(max-width:860px){.hero{grid-template-columns:1fr}.hero img{height:240px}.picks{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}th:nth-child(3),td:nth-child(3),th:nth-child(4),td:nth-child(4){display:none}}

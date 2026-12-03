@@ -81,12 +81,14 @@ for (const file of publishableFiles()) {
   console.log('UPLOAD', file, blob.sha.slice(0, 8));
 }
 
+// Idempotency: content-addressed diff means zero changed blobs = remote is already current.
+// Creating an empty tree would be rejected by GitHub (422 "Invalid tree info"), so stop here.
 if (entries.length === 0) {
-  const tipCommit = api('GET', `${API}/git/commits/${remoteTip}`);
-  if (tipCommit.message.trim() === MESSAGE.trim()) { console.log('NO-OP: remote already has these files and message.'); process.exit(0); }
+  console.log('NO-OP: all publishable files already match remote tree.');
+  process.exit(0);
 }
 
-const tree = api('POST', `${API}/git/trees`, { base_tree: remoteTip ? remoteTree.sha : undefined, tree: entries });
+const tree = api('POST', `${API}/git/trees`, { base_tree: remoteTree.sha, tree: entries });
 const commit = api('POST', `${API}/git/commits`, {
   message: MESSAGE,
   tree: tree.sha,
@@ -94,7 +96,8 @@ const commit = api('POST', `${API}/git/commits`, {
 });
 api('PATCH', `${API}/git/refs/heads/${BRANCH}`, { sha: commit.sha, force: false });
 
-// Keep local branch aligned with the API-created commit (identical tree, new SHA).
-try { cp.execFileSync('git', ['update-ref', `refs/heads/${BRANCH}`, commit.sha], { cwd: ROOT, stdio: 'ignore' }); } catch (e) {}
-
+// NOTE: local git HEAD is intentionally left alone. The API-created commit object does not
+// exist in the local object store, so update-ref cannot point at it; publishing is content-
+// addressed (working-tree blob SHA vs remote tree SHA), so local history divergence is harmless.
 console.log(`PUBLISHED ${commit.sha.slice(0, 12)} · ${entries.length} uploaded / ${skipped} unchanged · "${MESSAGE}"`);
+console.log('Local git HEAD is a local log only; remote tree is the source of truth for publishing.');

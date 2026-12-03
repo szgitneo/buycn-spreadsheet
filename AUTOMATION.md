@@ -46,7 +46,7 @@ node scripts/push-via-api.js
 
 > 原因：本机代理对 `github.com:443` 的 CONNECT 返回 502，`git push` 会卡 20 秒后超时；`api.github.com` 正常。`scripts/push-via-api.js` 通过 GitHub REST Git Data API 逐 blob 比对上传、建 tree/commit 并快进 `main`，凭据取自本机 GCM（`git credential fill`），无需额外配置。脚本幂等：无变更时输出 `NO-OP` 并退出 0。
 
-5. 验证：Pages 站点 `https://szgitneo.github.io/buycn-spreadsheet/` 返回 200 且含新快照行数；Google Sheet（`data/google-sheets-feed.csv` 经 IMPORTDATA）自动刷新，无需手动操作。
+5. 验证：Pages 站点 `https://szgitneo.github.io/buycn-spreadsheet/` 返回 200 且含新快照行数、中文 0、含 `<img` 大图；等 Pages builds API 显示最新 commit `built` 后执行 `node scripts/indexnow-push.js`（HTTP 200/202 = 已通知 Bing/Yandex 抓取，9 个 URL）；Google Sheet（`data/google-sheets-feed.csv` 经 IMPORTDATA）自动刷新，无需手动操作。IndexNow key 文件 `docs/<32hex>.txt` 是 Bing 验证凭据，**不得删除或改名**。
 
 **纪律**：
 - 只写本仓库目录，不碰生产库（SSH 查询只读 `mode=ro`）。

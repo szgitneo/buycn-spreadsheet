@@ -65,3 +65,4 @@ Full catalogue: [buycn.com](https://buycn.com/?utm_source=github&utm_medium=read
 - 2026-12-03 — GitHub Pages catalogue live (399 finds / 8 categories / search + sort); clean data snapshot added (English titles, JD fake-sales & luxury items excluded).
 - 2026-12-03 — Published Google Sheet live (399 finds, auto-refresh from this repo's CSV via IMPORTDATA; copyable).
 - 2026-12-03 — All 399 product titles now English (human-calibrated override for 45 CN-only rows); Pages catalogue upgraded with hero + weekly photo picks + row thumbnails, canonical/OG/JSON-LD, robots.txt and sitemap.xml. Google Sheet kept text-only as a copy/conversion entry.
+- 2026-12-03 — SEO landing: FAQPage / Organization / BreadcrumbList structured data + visible FAQ; IndexNow push wired to Bing/Yandex (9 URLs accepted). Weekly refresh publishes via GitHub REST API (proxy-safe fallback).
